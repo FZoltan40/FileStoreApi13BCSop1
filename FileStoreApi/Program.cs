@@ -11,10 +11,12 @@ namespace FileStoreApi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddDbContext<FilestoreContext>(options =>
+            builder.Services.AddDbContext<FilestoreContext>(options =>//DI listába felvétel
             {
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!);
             });
+
+            builder.Services.AddScoped<MemoryStream>(); //DI listába felvétel
 
             // Add services to the container.
 
