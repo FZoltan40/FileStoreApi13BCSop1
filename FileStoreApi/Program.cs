@@ -1,5 +1,7 @@
 
 using FileStoreApi.Models;
+using FileStoreApi.Services;
+using FileStoreApi.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -17,6 +19,8 @@ namespace FileStoreApi
             });
 
             builder.Services.AddScoped<MemoryStream>(); //DI listába felvétel
+
+            builder.Services.AddScoped<IFileStore,FileStore>(); //DI listába felvétel
 
             // Add services to the container.
 
